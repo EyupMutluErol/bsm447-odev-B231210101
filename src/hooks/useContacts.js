@@ -1,12 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { fetchContacts } from '../api/contacts';
 
 export const useContacts = () => {
   const [contacts, setContacts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetchContacts().then(setContacts);
+  const loadContacts = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setContacts(await fetchContacts());
+    } catch (e) {
+      setError(e);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  return { contacts };
+  useEffect(() => {
+    loadContacts();
+  }, [loadContacts]);
+
+  return { contacts, loading, error, retry: loadContacts };
 };
