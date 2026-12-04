@@ -1,18 +1,21 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { ContactRow } from '../components/ContactRow';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingState } from '../components/LoadingState';
+import { SearchBar } from '../components/SearchBar';
 import { useContacts } from '../hooks/useContacts';
+import { filterContacts } from '../utils/filterContacts';
 
 const keyExtractor = (item) => item.login.uuid;
 
 const Separator = () => <View style={styles.separator} />;
 
-const EmptyList = () => <Text style={styles.empty}>Gösterilecek kişi yok.</Text>;
-
 export const ListScreen = ({ navigation }) => {
   const { contacts, loading, error, retry } = useContacts();
+  const [query, setQuery] = useState('');
+
+  const filteredContacts = useMemo(() => filterContacts(contacts, query), [contacts, query]);
 
   const openDetail = useCallback(
     (contact) => {
@@ -34,20 +37,29 @@ export const ListScreen = ({ navigation }) => {
     return <ErrorState onRetry={retry} />;
   }
 
+  const trimmedQuery = query.trim();
+  const emptyMessage = trimmedQuery
+    ? `“${trimmedQuery}” için kişi bulunamadı.`
+    : 'Gösterilecek kişi yok.';
+
   return (
-    <FlatList
-      style={styles.list}
-      data={contacts}
-      keyExtractor={keyExtractor}
-      renderItem={renderItem}
-      ItemSeparatorComponent={Separator}
-      ListEmptyComponent={EmptyList}
-    />
+    <View style={styles.container}>
+      <SearchBar value={query} onChangeText={setQuery} />
+      <FlatList
+        data={filteredContacts}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        ItemSeparatorComponent={Separator}
+        ListEmptyComponent={<Text style={styles.empty}>{emptyMessage}</Text>}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  list: {
+  container: {
     flex: 1,
     backgroundColor: '#fff',
   },
@@ -58,6 +70,7 @@ const styles = StyleSheet.create({
   },
   empty: {
     marginTop: 32,
+    paddingHorizontal: 32,
     fontSize: 16,
     color: '#6b7280',
     textAlign: 'center',
