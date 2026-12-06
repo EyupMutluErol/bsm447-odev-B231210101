@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { AgeFilter } from '../components/AgeFilter';
 import { ContactRow } from '../components/ContactRow';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingState } from '../components/LoadingState';
@@ -11,11 +12,26 @@ const keyExtractor = (item) => item.login.uuid;
 
 const Separator = () => <View style={styles.separator} />;
 
+const getEmptyMessage = (query, ageGroup) => {
+  const trimmedQuery = query.trim();
+  if (trimmedQuery) {
+    return `“${trimmedQuery}” için kişi bulunamadı.`;
+  }
+  if (ageGroup !== 'all') {
+    return 'Bu yaş aralığında kişi bulunamadı.';
+  }
+  return 'Gösterilecek kişi yok.';
+};
+
 export const ListScreen = ({ navigation }) => {
   const { contacts, loading, error, retry } = useContacts();
   const [query, setQuery] = useState('');
+  const [ageGroup, setAgeGroup] = useState('all');
 
-  const filteredContacts = useMemo(() => filterContacts(contacts, query), [contacts, query]);
+  const filteredContacts = useMemo(
+    () => filterContacts(contacts, query, ageGroup),
+    [contacts, query, ageGroup]
+  );
 
   const openDetail = useCallback(
     (contact) => {
@@ -37,20 +53,16 @@ export const ListScreen = ({ navigation }) => {
     return <ErrorState onRetry={retry} />;
   }
 
-  const trimmedQuery = query.trim();
-  const emptyMessage = trimmedQuery
-    ? `“${trimmedQuery}” için kişi bulunamadı.`
-    : 'Gösterilecek kişi yok.';
-
   return (
     <View style={styles.container}>
       <SearchBar value={query} onChangeText={setQuery} />
+      <AgeFilter selected={ageGroup} onSelect={setAgeGroup} />
       <FlatList
         data={filteredContacts}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         ItemSeparatorComponent={Separator}
-        ListEmptyComponent={<Text style={styles.empty}>{emptyMessage}</Text>}
+        ListEmptyComponent={<Text style={styles.empty}>{getEmptyMessage(query, ageGroup)}</Text>}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       />
