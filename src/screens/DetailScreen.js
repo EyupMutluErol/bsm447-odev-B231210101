@@ -1,34 +1,79 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { InfoRow } from '../components/InfoRow';
+import { formatAddress } from '../utils/formatAddress';
+
+const Divider = () => <View style={styles.divider} />;
 
 export const DetailScreen = ({ route }) => {
   const { contact } = route.params;
   const fullName = `${contact.name.first} ${contact.name.last}`;
 
   return (
-    <View style={styles.container}>
-      <Image source={{ uri: contact.picture.large }} style={styles.photo} />
-      <Text style={styles.name}>{fullName}</Text>
-    </View>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <View style={styles.header}>
+        <Image source={{ uri: contact.picture.large }} style={styles.photo} />
+        <Text style={styles.name}>{fullName}</Text>
+        <Text style={styles.subtitle}>
+          {contact.dob.age} yaşında · {contact.location.city}
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <InfoRow icon="mail-outline" label="E-posta" value={contact.email} />
+        <Divider />
+        <InfoRow icon="call-outline" label="Telefon" value={contact.phone} />
+        <Divider />
+        <InfoRow icon="phone-portrait-outline" label="Cep" value={contact.cell} />
+        <Divider />
+        <InfoRow icon="calendar-outline" label="Yaş" value={String(contact.dob.age)} />
+        <Divider />
+        <InfoRow icon="location-outline" label="Adres" value={formatAddress(contact.location)} />
+      </View>
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+    backgroundColor: '#f9fafb',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 32,
+    gap: 24,
+  },
+  header: {
     alignItems: 'center',
-    paddingTop: 32,
-    gap: 16,
-    backgroundColor: '#fff',
+    gap: 4,
+    paddingTop: 8,
   },
   photo: {
     width: 128,
     height: 128,
     borderRadius: 64,
+    marginBottom: 12,
     backgroundColor: '#e5e7eb',
   },
   name: {
-    fontSize: 22,
-    fontWeight: '600',
+    fontSize: 24,
+    fontWeight: '700',
     color: '#111',
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 15,
+    color: '#6b7280',
+  },
+  card: {
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#e5e7eb',
+    backgroundColor: '#fff',
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: 48,
+    backgroundColor: '#e5e7eb',
   },
 });
