@@ -1,12 +1,38 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActionButton } from '../components/ActionButton';
 import { InfoRow } from '../components/InfoRow';
+import { getEmailUrl, getPhoneUrl } from '../utils/contactLinks';
 import { formatAddress } from '../utils/formatAddress';
 
 const Divider = () => <View style={styles.divider} />;
 
+const openLink = async (url, errorTitle, errorMessage) => {
+  try {
+    await Linking.openURL(url);
+  } catch {
+    Alert.alert(errorTitle, errorMessage);
+  }
+};
+
 export const DetailScreen = ({ route }) => {
   const { contact } = route.params;
   const fullName = `${contact.name.first} ${contact.name.last}`;
+
+  const callContact = () => {
+    openLink(
+      getPhoneUrl(contact.cell),
+      'Arama başlatılamadı',
+      'Bu cihazda arama yapılamıyor olabilir.'
+    );
+  };
+
+  const emailContact = () => {
+    openLink(
+      getEmailUrl(contact.email),
+      'E-posta açılamadı',
+      'Bu cihazda bir e-posta uygulaması bulunamadı.'
+    );
+  };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -16,6 +42,22 @@ export const DetailScreen = ({ route }) => {
         <Text style={styles.subtitle}>
           {contact.dob.age} yaşında · {contact.location.city}
         </Text>
+      </View>
+
+      <View style={styles.actions}>
+        <ActionButton
+          icon="call"
+          label="Ara"
+          onPress={callContact}
+          accessibilityLabel={`${fullName} kişisini ara`}
+        />
+        <ActionButton
+          icon="mail"
+          label="E-posta gönder"
+          variant="secondary"
+          onPress={emailContact}
+          accessibilityLabel={`${fullName} kişisine e-posta gönder`}
+        />
       </View>
 
       <View style={styles.card}>
@@ -64,6 +106,10 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 15,
     color: '#6b7280',
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: 12,
   },
   card: {
     borderRadius: 12,
