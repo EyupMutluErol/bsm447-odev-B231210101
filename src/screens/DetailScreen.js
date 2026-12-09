@@ -1,6 +1,9 @@
+import { useLayoutEffect } from 'react';
 import { Alert, Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '../components/ActionButton';
 import { InfoRow } from '../components/InfoRow';
+import { SaveButton } from '../components/SaveButton';
+import { useSavedContacts } from '../context/SavedContactsContext';
 import { getEmailUrl, getPhoneUrl } from '../utils/contactLinks';
 import { formatAddress } from '../utils/formatAddress';
 
@@ -14,9 +17,17 @@ const openLink = async (url, errorTitle, errorMessage) => {
   }
 };
 
-export const DetailScreen = ({ route }) => {
+export const DetailScreen = ({ route, navigation }) => {
   const { contact } = route.params;
   const fullName = `${contact.name.first} ${contact.name.last}`;
+  const { isSaved, toggleSaved } = useSavedContacts();
+  const saved = isSaved(contact.login.uuid);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => <SaveButton saved={saved} onPress={() => toggleSaved(contact)} />,
+    });
+  }, [navigation, saved, toggleSaved, contact]);
 
   const callContact = () => {
     openLink(
