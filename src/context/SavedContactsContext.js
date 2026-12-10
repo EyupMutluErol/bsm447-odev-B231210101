@@ -7,13 +7,15 @@ const SavedContactsContext = createContext(null);
 
 export const SavedContactsProvider = ({ children }) => {
   const [savedContacts, setSavedContacts] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     loadSavedContacts()
       .then(setSavedContacts)
       .catch(() => {
         Alert.alert('Kaydedilenler okunamadı', 'Kaydettiğiniz kişiler şu an gösterilemiyor.');
-      });
+      })
+      .finally(() => setLoaded(true));
   }, []);
 
   const isSaved = useCallback((uuid) => isContactInList(savedContacts, uuid), [savedContacts]);
@@ -34,8 +36,8 @@ export const SavedContactsProvider = ({ children }) => {
   );
 
   const value = useMemo(
-    () => ({ savedContacts, isSaved, toggleSaved }),
-    [savedContacts, isSaved, toggleSaved]
+    () => ({ savedContacts, loaded, isSaved, toggleSaved }),
+    [savedContacts, loaded, isSaved, toggleSaved]
   );
 
   return <SavedContactsContext.Provider value={value}>{children}</SavedContactsContext.Provider>;

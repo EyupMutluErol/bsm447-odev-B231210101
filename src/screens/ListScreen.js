@@ -3,14 +3,13 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { AgeFilter } from '../components/AgeFilter';
 import { ContactRow } from '../components/ContactRow';
 import { ErrorState } from '../components/ErrorState';
+import { ListSeparator } from '../components/ListSeparator';
 import { LoadingState } from '../components/LoadingState';
 import { SearchBar } from '../components/SearchBar';
 import { useContacts } from '../hooks/useContacts';
 import { filterContacts } from '../utils/filterContacts';
 
 const keyExtractor = (item) => item.login.uuid;
-
-const Separator = () => <View style={styles.separator} />;
 
 const getEmptyMessage = (query, ageGroup) => {
   const trimmedQuery = query.trim();
@@ -61,7 +60,7 @@ export const ListScreen = ({ navigation }) => {
         data={filteredContacts}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        ItemSeparatorComponent={Separator}
+        ItemSeparatorComponent={ListSeparator}
         ListEmptyComponent={<Text style={styles.empty}>{getEmptyMessage(query, ageGroup)}</Text>}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -74,11 +73,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    marginLeft: 76,
-    backgroundColor: '#e5e7eb',
   },
   empty: {
     marginTop: 32,
