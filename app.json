@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bsm447-odev-B231210101",
+    "name": "Rehber D",
     "slug": "bsm447-odev-B231210101",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,7 +14,8 @@
         "backgroundColor": "#1B5CE7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.bsm447.rehberd"
     },
     "web": {
       "favicon": "./assets/favicon.png"
