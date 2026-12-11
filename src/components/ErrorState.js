@@ -10,6 +10,7 @@ export const ErrorState = ({ onRetry }) => {
       <Pressable
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
         onPress={onRetry}
+        accessibilityRole="button"
       >
         <Text style={styles.buttonText}>Tekrar dene</Text>
       </Pressable>

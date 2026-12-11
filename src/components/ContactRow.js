@@ -8,6 +8,8 @@ export const ContactRow = memo(({ contact, onPress }) => {
     <Pressable
       style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(contact)}
+      accessibilityRole="button"
+      accessibilityLabel={`${fullName}, ${contact.location.city}`}
     >
       <Image source={{ uri: contact.picture.thumbnail }} style={styles.avatar} />
       <View style={styles.texts}>
