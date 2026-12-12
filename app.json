@@ -32,6 +32,12 @@
           "backgroundColor": "#1B5CE7"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d856f39b-2642-4f34-a9a9-356b3e64b241"
+      }
+    },
+    "owner": "eyuperol1"
   }
 }
