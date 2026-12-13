@@ -16,11 +16,19 @@ https://expo.dev/accounts/eyuperol1/projects/bsm447-odev-B231210101/builds/95a27
 
 ## Ekran görüntüleri
 
-Eklenecek.
+<p>
+  <img src="docs/screenshots/liste.jpg" width="250" alt="Rehber listesi">
+  <img src="docs/screenshots/detay.jpg" width="250" alt="Kişi detayı">
+  <img src="docs/screenshots/kaydedilenler.jpg" width="250" alt="Kaydedilenler">
+</p>
+
+Görüntüler iPhone'da Expo Go ile alındı; sağ alttaki dişli Expo Go'nun geliştirici düğmesidir, APK'da yoktur.
 
 ## Ekran kaydı
 
-Eklenecek.
+33 saniyelik kayıt: [docs/ekran-kaydi.mp4](docs/ekran-kaydi.mp4)
+
+https://github.com/EyupMutluErol/bsm447-odev-B231210101/blob/main/docs/ekran-kaydi.mp4
 
 ## Veri kaynağı
 
