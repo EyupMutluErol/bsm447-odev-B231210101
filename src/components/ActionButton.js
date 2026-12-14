@@ -2,14 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 export const ActionButton = ({ icon, label, onPress, accessibilityLabel, variant = 'primary' }) => {
-  const isPrimary = variant === 'primary';
-  const color = isPrimary ? '#fff' : '#2563eb';
+  const color = labelColors[variant];
 
   return (
     <Pressable
       style={({ pressed }) => [
         styles.button,
-        isPrimary ? styles.primary : styles.secondary,
+        styles[variant],
         pressed && styles.pressed,
       ]}
       onPress={onPress}
@@ -27,6 +26,12 @@ export const ActionButton = ({ icon, label, onPress, accessibilityLabel, variant
       </Text>
     </Pressable>
   );
+};
+
+const labelColors = {
+  primary: '#fff',
+  secondary: '#2563eb',
+  muted: '#374151',
 };
 
 const styles = StyleSheet.create({
@@ -47,6 +52,11 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: '#bfdbfe',
     backgroundColor: '#eff6ff',
+  },
+  muted: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#d1d5db',
+    backgroundColor: '#f3f4f6',
   },
   pressed: {
     opacity: 0.8,

@@ -71,6 +71,16 @@ export const DetailScreen = ({ route, navigation }) => {
         />
       </View>
 
+      <View style={styles.actions}>
+        <ActionButton
+          icon={saved ? 'bookmark' : 'bookmark-outline'}
+          label={saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          variant={saved ? 'muted' : 'secondary'}
+          onPress={() => toggleSaved(contact)}
+          accessibilityLabel={saved ? 'Kaydedilenlerden çıkar' : 'Kişiyi kaydet'}
+        />
+      </View>
+
       <View style={styles.card}>
         <InfoRow icon="mail-outline" label="E-posta" value={contact.email} />
         <Divider />

@@ -47,7 +47,7 @@ Seed sabit olduğu için her seferinde aynı 30 kişi gelir. Veri projeye kopyal
 - **Yaş süzgeci:** Tümü, 18–30, 31–50 ve 51+ düğmeleri. Arama ile birlikte çalışır.
 - **Detay:** Büyük fotoğraf, e-posta, telefon, cep, yaş ve adres (sokak, şehir, il, ülke). Başlıkta kişinin adı görünür.
 - **Ara ve E-posta gönder:** `Linking.openURL` ile `tel:` ve `mailto:` adresleri açılır. Cihazda uygun uygulama yoksa uyarı gösterilir.
-- **Kaydet / Çıkar:** Detay ekranının sağ üstündeki yer imi düğmesi.
+- **Kaydet / Çıkar:** Detay ekranındaki "Kaydet" düğmesi; kişi kaydedilince yazısı "Kaydedilenlerden çıkar" olur. Aynı iş sağ üstteki yer imi simgesiyle de yapılabilir.
 - **Kaydedilenler:** Kaydedilen kişiler, en son kaydedilen en üstte. Liste boşken açıklama ve "Rehbere git" düğmesi gösterilir.
 - **Ek kural 5:** Veri gelirken yükleniyor göstergesi görünür. İnternet yoksa ya da sunucu hata döndürürse "Kişiler yüklenemedi" mesajı ve isteği yeniden yapan "Tekrar dene" düğmesi çıkar.
 
